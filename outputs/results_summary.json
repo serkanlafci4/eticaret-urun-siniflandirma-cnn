@@ -1,0 +1,325 @@
+{
+  "dataset": {
+    "name": "Fashion-MNIST (Xiao et al., 2017)",
+    "total": 70000,
+    "train": 54000,
+    "val": 6000,
+    "test": 10000,
+    "classes": [
+      "Tişört/Üst",
+      "Pantolon",
+      "Kazak",
+      "Elbise",
+      "Kaban",
+      "Sandalet",
+      "Gömlek",
+      "Spor Ayakkabı",
+      "Çanta",
+      "Bot"
+    ]
+  },
+  "mlp": {
+    "model": "Baseline_MLP",
+    "params": 235914,
+    "tta": false,
+    "best_val_acc": 0.8968,
+    "test_accuracy": 0.8851,
+    "macro_f1": 0.8847,
+    "macro_precision": 0.8848,
+    "macro_recall": 0.8851,
+    "per_class_f1": {
+      "Tişört/Üst": 0.8411,
+      "Pantolon": 0.9798,
+      "Kazak": 0.8098,
+      "Elbise": 0.8911,
+      "Kaban": 0.8198,
+      "Sandalet": 0.9517,
+      "Gömlek": 0.7028,
+      "Spor Ayakkabı": 0.9314,
+      "Çanta": 0.9711,
+      "Bot": 0.9489
+    },
+    "epochs": 8,
+    "train_config": {
+      "note": "Orijinal Colab çalışması: 8 epoch, yalnızca RandomHorizontalFlip"
+    },
+    "history": {
+      "train_loss": [
+        0.8014,
+        0.6657,
+        0.6348,
+        0.6101,
+        0.5911,
+        0.5746,
+        0.5657,
+        0.557
+      ],
+      "val_loss": [
+        0.6366,
+        0.5955,
+        0.5914,
+        0.563,
+        0.5518,
+        0.5535,
+        0.5392,
+        0.5359
+      ],
+      "train_acc": [
+        0.8001,
+        0.8511,
+        0.8628,
+        0.8722,
+        0.8816,
+        0.8874,
+        0.8916,
+        0.8957
+      ],
+      "val_acc": [
+        0.8607,
+        0.8777,
+        0.8745,
+        0.8882,
+        0.892,
+        0.8905,
+        0.8945,
+        0.8968
+      ]
+    }
+  },
+  "cnn": {
+    "model": "FashionCNN_3Block",
+    "params": 140458,
+    "tta": true,
+    "best_val_acc": 0.9163,
+    "test_accuracy": 0.9037,
+    "macro_f1": 0.9037,
+    "macro_precision": 0.9043,
+    "macro_recall": 0.9037,
+    "per_class_f1": {
+      "Tişört/Üst": 0.8562,
+      "Pantolon": 0.9843,
+      "Kazak": 0.8833,
+      "Elbise": 0.8896,
+      "Kaban": 0.8515,
+      "Sandalet": 0.9686,
+      "Gömlek": 0.7152,
+      "Spor Ayakkabı": 0.95,
+      "Çanta": 0.9794,
+      "Bot": 0.9588
+    },
+    "epochs": 12,
+    "train_config": {
+      "note": "Orijinal Colab çalışması: 8 epoch + 4 epoch ince ayar (RandomCrop eklendi); eğitim betiği depoda yoktu"
+    },
+    "history": {
+      "train_loss": [
+        1.0625,
+        0.7613,
+        0.6907,
+        0.6519,
+        0.6232,
+        0.6015,
+        0.587,
+        0.5796,
+        0.5707,
+        0.5448,
+        0.5294,
+        0.5211
+      ],
+      "val_loss": [
+        0.7302,
+        0.6266,
+        0.586,
+        0.5457,
+        0.5486,
+        0.5243,
+        0.5127,
+        0.5096,
+        0.4387,
+        0.4321,
+        0.4235,
+        0.4187
+      ],
+      "train_acc": [
+        0.6929,
+        0.818,
+        0.8471,
+        0.8642,
+        0.8756,
+        0.8847,
+        0.8913,
+        0.8954,
+        0.8582,
+        0.8678,
+        0.8761,
+        0.8786
+      ],
+      "val_acc": [
+        0.8187,
+        0.8683,
+        0.8905,
+        0.9017,
+        0.8963,
+        0.9088,
+        0.9152,
+        0.9145,
+        0.908,
+        0.9125,
+        0.9148,
+        0.9163
+      ]
+    }
+  },
+  "cnn_total_errors": 963,
+  "cnn_errors_true_shirt": 298,
+  "cnn_errors_involving_shirt": 559,
+  "top_confusions": [
+    {
+      "true": "Gömlek",
+      "pred": "Tişört/Üst",
+      "count": 127
+    },
+    {
+      "true": "Gömlek",
+      "pred": "Kaban",
+      "count": 89
+    },
+    {
+      "true": "Tişört/Üst",
+      "pred": "Gömlek",
+      "count": 87
+    },
+    {
+      "true": "Kaban",
+      "pred": "Gömlek",
+      "count": 61
+    },
+    {
+      "true": "Elbise",
+      "pred": "Gömlek",
+      "count": 54
+    }
+  ],
+  "confusion_matrix": [
+    [
+      866,
+      0,
+      17,
+      20,
+      4,
+      1,
+      87,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      974,
+      1,
+      14,
+      7,
+      0,
+      2,
+      0,
+      2,
+      0
+    ],
+    [
+      12,
+      0,
+      889,
+      5,
+      42,
+      0,
+      51,
+      0,
+      1,
+      0
+    ],
+    [
+      18,
+      3,
+      11,
+      866,
+      48,
+      0,
+      54,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      37,
+      18,
+      883,
+      0,
+      61,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      956,
+      0,
+      32,
+      0,
+      12
+    ],
+    [
+      127,
+      1,
+      53,
+      19,
+      89,
+      0,
+      702,
+      0,
+      9,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      970,
+      0,
+      23
+    ],
+    [
+      0,
+      1,
+      5,
+      4,
+      1,
+      4,
+      6,
+      1,
+      977,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      6,
+      0,
+      39,
+      0,
+      954
+    ]
+  ]
+}
