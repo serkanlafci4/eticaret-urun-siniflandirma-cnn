@@ -19,6 +19,7 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8.2pt; background: #f
 .info { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; background: #f8fafc;
         border-left: 4px solid #0f1f3d; padding: 9px 12px; font-size: 8.6pt; margin-bottom: 6px; }
 .info b { color: #0f1f3d; }
+a { color: #0f766e; text-decoration: none; }
 table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.5pt; break-inside: avoid; }
 th { background: #0f1f3d; color: #fff; text-align: left; padding: 5px 7px; font-weight: 600; }
 td { padding: 4px 7px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
@@ -45,6 +46,7 @@ figcaption { font-size: 8.2pt; color: #4b5563; margin-top: 4px; }
   <div><b>Görev dağılımı:</b> Veri ve model eğitimi (M. S. Araz) · Analiz, demo ve rapor (S. Lafçı)</div>
   <div><b>Mimari:</b> 3-Bloklu FashionCNN ve 3-Katmanlı MLP (baseline)</div>
   <div><b>Veri seti:</b> Fashion-MNIST (70.000 görüntü, 10 sınıf)</div>
+  <div style="grid-column: 1 / -1"><b>Kod deposu:</b> <a href="https://github.com/serkanlafci4/eticaret-urun-siniflandirma-cnn">github.com/serkanlafci4/eticaret-urun-siniflandirma-cnn</a></div>
 </div>
 
 <div class="kpis">
@@ -192,7 +194,7 @@ ise terminalde aynı tahmini verir. Aşağıdaki tablo, depodaki ağırlıklarla
   <tr><th>Görsel</th><th>Gerçek</th><th>Tahmin</th><th class="r">Güven (TTA)</th></tr>
   <tr class=''><td class=''><code>00_Tişört_Üst.png</code></td><td class=''>Tişört/Üst</td><td class=''>Tişört/Üst</td><td class='r'>%96,14</td></tr><tr class=''><td class=''><code>01_Pantolon.png</code></td><td class=''>Pantolon</td><td class=''>Pantolon</td><td class='r'>%99,22</td></tr><tr class=''><td class=''><code>02_Kazak.png</code></td><td class=''>Kazak</td><td class=''>Kazak</td><td class='r'>%99,59</td></tr><tr class=''><td class=''><code>03_Elbise.png</code></td><td class=''>Elbise</td><td class=''>Elbise</td><td class='r'>%97,39</td></tr><tr class=''><td class=''><code>04_Kaban.png</code></td><td class=''>Kaban</td><td class=''>Kaban</td><td class='r'>%88,86</td></tr><tr class=''><td class=''><code>05_Sandalet.png</code></td><td class=''>Sandalet</td><td class=''>Sandalet</td><td class='r'>%96,91</td></tr><tr class=''><td class=''><code>06_Gömlek.png</code></td><td class=''>Gömlek</td><td class=''>Gömlek</td><td class='r'>%79,02</td></tr><tr class=''><td class=''><code>07_Spor_Ayakkabı.png</code></td><td class=''>Spor Ayakkabı</td><td class=''>Spor Ayakkabı</td><td class='r'>%99,45</td></tr><tr class=''><td class=''><code>08_Çanta.png</code></td><td class=''>Çanta</td><td class=''>Çanta</td><td class='r'>%97,89</td></tr><tr class=''><td class=''><code>09_Bot.png</code></td><td class=''>Bot</td><td class=''>Bot</td><td class='r'>%97,58</td></tr>
 </table>
-<p>Kod, ağırlıklar, grafikler, bu rapor ve sunum aynı depoda tutulmaktadır. Eğitim <code>python src/train.py --arch cnn --epochs 8
+<p>Kod, ağırlıklar, grafikler, bu rapor ve sunum <a href="https://github.com/serkanlafci4/eticaret-urun-siniflandirma-cnn">github.com/serkanlafci4/eticaret-urun-siniflandirma-cnn</a> adresindeki herkese açık depoda tutulmaktadır. Eğitim <code>python src/train.py --arch cnn --epochs 8
 --finetune_epochs 4</code> (MLP için <code>--arch mlp --epochs 8</code>) ile, tüm metrikler ve şekiller ise <code>python src/evaluate.py</code>
 ile yeniden üretilir. Depodaki betiklerle Apple M serisi GPU (MPS) üzerinde sıfırdan yapılan yeniden eğitimde CNN %90,08, MLP %88,26 test doğruluğuna ulaşmıştır. Raporlanan değerlerden yaklaşık 0,3 puanlık fark, GPU işlemlerinin tam deterministik olmamasından kaynaklanır. Bu raporda verilen tüm sayılar depodaki <code>outputs/best_*.pt</code> ağırlıklarına aittir ve <code>python src/evaluate.py</code> ile birebir yeniden üretilir.</p>
 

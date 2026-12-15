@@ -29,6 +29,7 @@ DOCS = ROOT / "docs"
 S = json.loads((ROOT / "outputs" / "results_summary.json").read_text(encoding="utf-8"))
 RERUN = ROOT / "runs" / "yeniden_egitim" / "results_summary.json"
 CLASSES = S["dataset"]["classes"]
+REPO_URL = "https://github.com/serkanlafci4/eticaret-urun-siniflandirma-cnn"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
@@ -122,6 +123,7 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8.2pt; background: #f
 .info { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; background: #f8fafc;
         border-left: 4px solid #0f1f3d; padding: 9px 12px; font-size: 8.6pt; margin-bottom: 6px; }
 .info b { color: #0f1f3d; }
+a { color: #0f766e; text-decoration: none; }
 table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.5pt; break-inside: avoid; }
 th { background: #0f1f3d; color: #fff; text-align: left; padding: 5px 7px; font-weight: 600; }
 td { padding: 4px 7px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
@@ -177,6 +179,7 @@ doc = f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
   <div><b>Görev dağılımı:</b> Veri ve model eğitimi (M. S. Araz) · Analiz, demo ve rapor (S. Lafçı)</div>
   <div><b>Mimari:</b> 3-Bloklu FashionCNN ve 3-Katmanlı MLP (baseline)</div>
   <div><b>Veri seti:</b> Fashion-MNIST (70.000 görüntü, 10 sınıf)</div>
+  <div style="grid-column: 1 / -1"><b>Kod deposu:</b> <a href="{REPO_URL}">{REPO_URL.removeprefix('https://')}</a></div>
 </div>
 
 <div class="kpis">
@@ -326,7 +329,7 @@ ise terminalde aynı tahmini verir. Aşağıdaki tablo, depodaki ağırlıklarla
   <tr><th>Görsel</th><th>Gerçek</th><th>Tahmin</th><th class="r">Güven (TTA)</th></tr>
   {''.join(tr([td(f"<code>{html.escape(n)}</code>"), td(t_), td(p_), td(pct(c_), "r")]) for n, t_, p_, c_, _ in DEMO)}
 </table>
-<p>Kod, ağırlıklar, grafikler, bu rapor ve sunum aynı depoda tutulmaktadır. Eğitim <code>python src/train.py --arch cnn --epochs 8
+<p>Kod, ağırlıklar, grafikler, bu rapor ve sunum <a href="{REPO_URL}">{REPO_URL.removeprefix('https://')}</a> adresindeki herkese açık depoda tutulmaktadır. Eğitim <code>python src/train.py --arch cnn --epochs 8
 --finetune_epochs 4</code> (MLP için <code>--arch mlp --epochs 8</code>) ile, tüm metrikler ve şekiller ise <code>python src/evaluate.py</code>
 ile yeniden üretilir. {rerun_txt}</p>
 
