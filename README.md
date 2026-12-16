@@ -6,8 +6,8 @@ Derin Öğrenme Dersi Dönem Projesi. **Fashion-MNIST** (70.000 Zalando ürün g
 
 | Üye | Öğrenci No | Görev |
 | --- | --- | --- |
-| Mustafa Samet Araz | 23120205013 | Veri hazırlığı ve model eğitimi |
-| Serkan Lafçı | 23120205044 | Analiz, demo ve rapor |
+| Mustafa Samet Araz | 23120205013 | Veri Hazırlığı ve Model Eğitimi |
+| Serkan Lafçı | 23120205044 | Analiz, Demo ve Rapor |
 
 ## Sonuçlar (10.000 test görüntüsü)
 
