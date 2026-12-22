@@ -48,6 +48,7 @@ python src/train.py --arch cnn --epochs 8 --finetune_epochs 4  # ~3 dk (MPS)
 python src/evaluate.py                                         # metrikler + grafikler → outputs/
 python docs/rapor_olustur.py                                   # teknik rapor → docs/TeknikRapor.pdf
 python docs/demo_gorseli_olustur.py                            # sunumdaki demo görseli → outputs/demo_showcase.png
+python docs/egitim_grafigi_olustur.py                          # sunumdaki eğitim grafiği → outputs/training_curves_sunum.png
 ```
 
 - **Veri ayrımı:** 60.000 eğitim görüntüsü `seed=42` ile katmanlı olarak 54.000 eğitim (%90) ve 6.000 doğrulama (%10) olarak bölünür. 10.000 test görüntüsü yalnızca `evaluate.py` içinde kullanılır.
