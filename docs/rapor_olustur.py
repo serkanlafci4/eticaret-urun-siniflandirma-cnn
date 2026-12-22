@@ -231,8 +231,8 @@ ardışık ağlar ve görsel dönüştürücülerle elde edilen literatür sonu�
   <tr><th>Yöntem / Çalışma</th><th>Mimari Türü</th><th class="r">Test Doğruluğu</th><th>Güçlü / Zayıf Yön</th></tr>
   {tr([td("MLPClassifier (Xiao vd., 2017) [1]"), td("Tam bağlı ağ"), td("%87,10", "r"), td("Basit; 2B uzamsal komşuluğu kaybeder")])}
   {tr([td("RandomForest (Xiao vd., 2017) [1]"), td("Klasik topluluk"), td("%87,30", "r"), td("Hızlı; ham piksel özniteliklerinde sınırlı")])}
-  {tr([td("ViT (2024) [2]"), td("Vision Transformer"), td("%88,00", "r"), td("Küresel dikkat; küçük veride yüksek veri ihtiyacı")])}
-  {tr([td("LSTM [3]"), td("Ardışık ağ"), td("%88,26", "r"), td("Görüntüyü satır dizisi olarak işler; 2B yapıyı dolaylı modeller")])}
+  {tr([td("ViT0fm (Mukhamediev, 2024) [2]"), td("Vision Transformer"), td("%88,00", "r"), td("Küresel dikkat; yazarın tek basit ViT denemesi, küçük veride ek araştırma gerektirir")])}
+  {tr([td("LSTM (Shen, 2018; aktaran [2])"), td("Ardışık ağ"), td("%88,26", "r"), td("Görüntüyü satır dizisi olarak işler; 2B yapıyı dolaylı modeller")])}
   {tr([td("SVC (Xiao vd., 2017) [1]"), td("Çekirdekli SVM"), td("%89,70", "r"), td("Güçlü klasik model; büyük veride yavaş eğitim ve çıkarım")])}
   {tr([td("Baseline MLP (bu çalışma)"), td(f"3-Katmanlı MLP ({num(mlp['params'])})"), td(pct(mlp['test_accuracy']), "r"), td(f"Macro F1 {pct(mlp['macro_f1'])}; parametre yükü yüksek")])}
   {tr([td("3-Bloklu CNN (bu çalışma)"), td(f"Özel CNN ({num(cnn['params'])})"), td(pct(cnn['test_accuracy']), "r"), td(f"Macro F1 {pct(cnn['macro_f1'])}; {pct(param_drop, 1)} daha az parametre")], "hl")}
@@ -243,7 +243,9 @@ Evrişim katmanları ise 3×3 filtreleri tüm görüntüde paylaşır (<b>ağır
 neresinde olursa olsun aynı filtreyle tanınır (<b>öteleme eşdeğerliği</b>). Katmanlar ilerledikçe kenarlardan parçalara, parçalardan
 ürün silüetine doğru <b>hiyerarşik öznitelikler</b> öğrenilir. LSTM ve ViT gibi alternatifler 2B yapıyı dolaylı olarak modeller ya da
 bu boyuttaki veride daha fazla veri ve hesaplama gerektirir. Bu nedenle problem yapısına en uygun mimari CNN'dir.</div>
-<p>Literatürde daha derin CNN ve ResNet tabanlı modellerin Fashion-MNIST üzerinde daha yüksek doğruluk raporladığı bilinmektedir [2].
+<p>Daha derin ve geniş modeller Fashion-MNIST üzerinde daha yüksek doğruluk bildirmektedir: Fashion-MNIST deposunun kullanıcı
+gönderimli benchmark tablosunda ResNet18 için %94,9, WRN-28-10 (Wide ResNet) için %95,9 test doğruluğu yer alır [3]. Bu değerler
+depo sahiplerince ayrıca test edilmemiştir ve milyonlarca parametre ile güçlü veri artırma kullanır.
 Bu çalışmada amaç en yüksek skoru elde etmek değildir. Amaç, CPU üzerinde milisaniyeler içinde çalışabilen, az parametreli ve canlı
 demoya uygun bir model ile tam bağlı bir ağ arasındaki farkı aynı koşullarda ölçmektir.</p>
 
@@ -348,8 +350,8 @@ gösterilmiştir.</p>
 <h2>Kaynakça</h2>
 <ol class="refs">
   <li>Xiao, H., Rasul, K., &amp; Vollgraf, R. (2017). Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms. arXiv:1708.07747.</li>
-  <li>State-of-the-Art Results with the Fashion-MNIST Dataset (2024). <i>Mathematics</i>, 12(20), 3174. https://www.mdpi.com/2227-7390/12/20/3174</li>
-  <li>ResearchGate Benchmark Compilation (2024). https://www.researchgate.net/publication/384853923_State-of-the-Art_Results_with_the_Fashion-MNIST_Dataset</li>
+  <li>Mukhamediev, R. I. (2024). State-of-the-Art Results with the Fashion-MNIST Dataset. <i>Mathematics</i>, 12(20), 3174. https://www.mdpi.com/2227-7390/12/20/3174</li>
+  <li>Zalando Research. Fashion-MNIST GitHub deposu, Benchmark bölümü (kullanıcı gönderimli sonuçlar). https://github.com/zalandoresearch/fashion-mnist</li>
 </ol>
 </body></html>"""
 
