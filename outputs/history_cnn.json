@@ -56,6 +56,6 @@
     0.9163
   ],
   "config": {
-    "note": "Orijinal Colab çalışması: 8 epoch + 4 epoch ince ayar (RandomCrop eklendi); eğitim betiği depoda yoktu"
+    "note": "Orijinal Colab çalışması: 8 epoch + 4 epoch ince ayar (RandomCrop eklendi); depodaki src/train.py ile yeniden üretilir (--epochs 8 --finetune_epochs 4)"
   }
 }
