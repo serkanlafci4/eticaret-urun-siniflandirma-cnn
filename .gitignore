@@ -6,3 +6,5 @@ fmnist_data/
 runs/
 .ipynb_checkpoints/
 .DS_Store
+.gradio/
+flagged/

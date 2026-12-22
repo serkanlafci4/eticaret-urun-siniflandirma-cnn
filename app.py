@@ -43,7 +43,8 @@ def classify_product(image: Image.Image):
     return scores, preview
 
 
-examples = [[str(p)] for p in sorted(Path("demo_samples").glob("*.png"))[:5]]
+example_paths = sorted(Path("demo_samples").glob("*.png"))
+examples = [[str(p)] for p in example_paths]
 
 demo = gr.Interface(
     fn=classify_product,
@@ -53,6 +54,8 @@ demo = gr.Interface(
         gr.Image(type="pil", label="Modelin Gördüğü Ön İşlenmiş Görüntü (28×28)"),
     ],
     examples=examples,
+    examples_per_page=len(examples),
+    flagging_mode="never",
     title="E-Ticaret Otomatik Ürün Kategorilendirme — 3-Bloklu CNN Canlı Demo",
     description=(
         "Fashion-MNIST (70.000 ürün) üzerinde 12 epoch + RandomCrop + TTA ile eğitilmiş 140.458 parametreli "
